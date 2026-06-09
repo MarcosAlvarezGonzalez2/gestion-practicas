@@ -5,7 +5,24 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
-
+/**
+ * DTO de respuesta con los datos de un tutor.
+ *
+ * <p>Devuelve la información de un tutor registrado en el sistema.</p>
+ *
+ * <ul>
+ *     <li>{@code id}: Identificador único del tutor.</li>
+ *     <li>{@code nombre}: Nombre del tutor.</li>
+ *     <li>{@code apellido}: Apellido del tutor.</li>
+ *     <li>{@code email}: Correo electrónico del tutor.</li>
+ *     <li>{@code telefono}: Número de teléfono del tutor.</li>
+ *     <li>{@code tipo}: Tipo de tutor {@link Tipo}.</li>
+ * </ul>
+ *
+ * @see Tipo
+ * @author
+ * @since 1.0
+ */
 @Builder
 @Data
 @NoArgsConstructor

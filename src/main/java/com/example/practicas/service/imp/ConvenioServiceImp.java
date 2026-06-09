@@ -17,6 +17,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Implementación del servicio para la gestión de convenios de prácticas.
+ *
+ * <p>Gestiona las operaciones de creación, actualización y consulta de convenios,
+ * resolviendo las relaciones con empresa, estudiante y tutores mediante sus repositorios.</p>
+ *
+ * @see ConvenioService
+ * @author
+ * @since 1.0
+ */
 @Service
 @RequiredArgsConstructor
 public class ConvenioServiceImp implements ConvenioService {
@@ -27,11 +37,23 @@ public class ConvenioServiceImp implements ConvenioService {
     private final EstudianteRepository estudianteRepository;
     private final TutorRepository tutorRepository;
 
+    /**
+     * Obtiene todos los convenios registrados en el sistema.
+     *
+     * @return Lista de {@link ConvenioResponse} con todos los convenios.
+     */
     @Override
     public List<ConvenioResponse> listarConvenios() {
         return convenioRepository.findAll().stream().map(convenioMapper::toResponse).toList();
     }
 
+    /**
+     * Crea un nuevo convenio vinculando empresa, estudiante y tutores.
+     *
+     * @param convenio DTO con los IDs de las entidades relacionadas y fechas del convenio.
+     * @return {@link ConvenioResponse} con los datos del convenio creado.
+     * @throws BusinessException si el convenio es nulo o alguna entidad relacionada no existe.
+     */
     @Override
     public ConvenioResponse crearConvenio(CrearConvenioRequest convenio) {
         if (convenio == null) {
@@ -53,6 +75,14 @@ public class ConvenioServiceImp implements ConvenioService {
         return convenioMapper.toResponse(convenioRepository.save(convenioEntity));
     }
 
+    /**
+     * Actualiza los campos fecha inicio, fecha fin y estado de un convenio existente.
+     *
+     * @param convenio DTO con los campos a actualizar.
+     * @param id Identificador del convenio a actualizar.
+     * @return {@link ConvenioResponse} con los datos actualizados.
+     * @throws ResourceNotFoundException si no existe un convenio con el ID proporcionado.
+     */
     @Override
     public ConvenioResponse actualizarConvenio(ActualizarConvenioRequest convenio, Long id) {
         Convenio convenioEntity=convenioRepository.findById(id)

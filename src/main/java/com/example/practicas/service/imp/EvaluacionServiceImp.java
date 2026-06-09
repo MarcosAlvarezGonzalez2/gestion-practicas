@@ -13,6 +13,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Implementación del servicio para la gestión de evaluaciones de prácticas.
+ *
+ * <p>Gestiona la creación y consulta de evaluaciones asociadas a un convenio,
+ * incluyendo notas técnicas, de actitud y asistencia.</p>
+ *
+ * @see EvaluacionService
+ * @author
+ * @since 1.0
+ */
 @Service
 @RequiredArgsConstructor
 public class EvaluacionServiceImp implements EvaluacionService {
@@ -20,11 +30,23 @@ public class EvaluacionServiceImp implements EvaluacionService {
     private final EvaluacionMapper evaluacionMapper;
     private final ConvenioRepository convenioRepository;
 
+    /**
+     * Obtiene todas las evaluaciones registradas en el sistema.
+     *
+     * @return Lista de {@link EvaluacionResponse} con todas las evaluaciones.
+     */
     @Override
     public List<EvaluacionResponse> listarEvaluaciones() {
         return evaluacionRepository.findAll().stream().map(evaluacionMapper::toResponse).toList();
     }
 
+    /**
+     * Crea una nueva evaluación asociada a un convenio existente.
+     *
+     * @param crearEvaluacionRequest DTO con los datos de la evaluación a crear.
+     * @return {@link EvaluacionResponse} con los datos de la evaluación creada.
+     * @throws ResourceNotFoundException si no existe un convenio con el ID proporcionado.
+     */
     @Override
     public EvaluacionResponse crearEvaluacion(CrearEvaluacionRequest crearEvaluacionRequest) {
         Evaluacion evaluacion = Evaluacion.builder()

@@ -19,6 +19,18 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * Filtro de seguridad para la validación del token JWT en cada petición HTTP.
+ *
+ * <p>Se ejecuta una sola vez por petición ({@link OncePerRequestFilter}) e intercepta
+ * el encabezado {@code Authorization} para extraer y validar el token JWT.
+ * Si el token es válido, establece la autenticación en el contexto de seguridad.</p>
+ *
+ * @see JwtService
+ * @see UserDetailsServiceImp
+ * @author
+ * @since 1.0
+ */
 @Component
 public class JwtFilter extends OncePerRequestFilter {
 
@@ -27,6 +39,15 @@ public class JwtFilter extends OncePerRequestFilter {
     @Autowired
     private UserDetailsServiceImp userDetailsService;
 
+    /**
+     * Intercepta cada petición HTTP para validar el token JWT del encabezado {@code Authorization}.
+     *
+     * @param request petición HTTP entrante.
+     * @param response respuesta HTTP saliente.
+     * @param filterChain cadena de filtros a continuar tras la validación.
+     * @throws ServletException si ocurre un error en el filtro.
+     * @throws IOException si ocurre un error de entrada/salida.
+     */
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain) throws ServletException, IOException {
         String authHeader=request.getHeader("Authorization");

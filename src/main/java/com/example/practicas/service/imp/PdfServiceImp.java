@@ -23,6 +23,17 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
 
+/**
+ * Implementación del servicio para la generación de documentos PDF.
+ *
+ * <p>Genera documentos PDF usando la librería iText, incluyendo
+ * informes de prácticas y certificados finales con firma digital simulada.</p>
+ *
+ * @see PdfService
+ * @see FirmaService
+ * @author
+ * @since 1.0
+ */
 @Service
 @RequiredArgsConstructor
 public class PdfServiceImp implements PdfService {
@@ -34,6 +45,17 @@ public class PdfServiceImp implements PdfService {
     private final EvaluacionMapper evaluacionMapper;
     private final FirmaService firmaService;
 
+    /**
+     * Genera un informe de prácticas en formato PDF para un convenio dado.
+     *
+     * <p>Incluye datos del alumno, empresa, tutores, periodo, horas realizadas,
+     * evaluaciones y comentarios finales.</p>
+     *
+     * @param idConvenio Identificador del convenio del que generar el informe.
+     * @return Array de bytes con el contenido del PDF generado.
+     * @throws BusinessException si no existe el convenio, seguimiento o evaluación.
+     * @throws PdfGenerationException si ocurre un error durante la generación del PDF.
+     */
     public byte[] informePracticas(Long idConvenio){
         ConvenioResponse convenioResponse=convenioMapper.toResponse(convenioRepository.findById(idConvenio)
                 .orElseThrow(() -> new BusinessException("Convenio no existente")));
@@ -70,6 +92,18 @@ public class PdfServiceImp implements PdfService {
         }
 
     }
+
+    /**
+     * Genera un certificado final de prácticas en formato PDF para un convenio dado.
+     *
+     * <p>Incluye datos completos del alumno, empresa, periodo, horas totales
+     * y firma digital simulada generada en el momento de la solicitud.</p>
+     *
+     * @param idConvenio Identificador del convenio del que generar el certificado.
+     * @return Array de bytes con el contenido del PDF generado.
+     * @throws BusinessException si no existe el convenio o el seguimiento.
+     * @throws PdfGenerationException si ocurre un error durante la generación del PDF.
+     */
     public byte[] certificadoFinal(Long idConvenio){
         ConvenioResponse convenioResponse=convenioMapper.toResponse(convenioRepository.findById(idConvenio)
                 .orElseThrow(() -> new BusinessException("Convenio no existente")));

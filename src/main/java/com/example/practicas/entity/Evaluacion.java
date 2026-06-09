@@ -7,6 +7,26 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+/**
+ * Entidad que representa la evaluación de un convenio de prácticas.
+ *
+ * <p>Mapea la tabla {@code evaluaciones} de la base de datos y almacena
+ * las notas y observaciones del período de prácticas de un estudiante.</p>
+ *
+ * <ul>
+ *     <li>{@code id}: Identificador único de la evaluación.</li>
+ *     <li>{@code convenio}: Convenio asociado a la evaluación.</li>
+ *     <li>{@code notaTecnica}: Nota técnica del estudiante, entre 0 y 10.</li>
+ *     <li>{@code notaActitud}: Nota de actitud del estudiante, entre 0 y 10.</li>
+ *     <li>{@code notaAsistencia}: Nota de asistencia del estudiante, entre 0 y 10.</li>
+ *     <li>{@code comentarios}: Comentarios adicionales sobre la evaluación.</li>
+ *     <li>{@code fecha}: Fecha en la que se realizó la evaluación.</li>
+ * </ul>
+ *
+ * @see Convenio
+ * @author
+ * @since 1.0
+ */
 
 @Entity
 @Table(name = "evaluaciones")

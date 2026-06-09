@@ -9,19 +9,41 @@ import lombok.Data;
 import lombok.NoArgsConstructor;
 
 import java.time.LocalDate;
+/**
+ * DTO de petición para crear un nuevo estudiante.
+ *
+ * <p>Contiene los datos necesarios para registrar un estudiante en el sistema.</p>
+ *
+ * <ul>
+ *     <li>{@code nombre}: Nombre del estudiante. Obligatorio.</li>
+ *     <li>{@code apellido}: Apellido del estudiante. Obligatorio.</li>
+ *     <li>{@code dni}: DNI identificativo del estudiante. Obligatorio.</li>
+ *     <li>{@code email}: Correo electrónico del estudiante. Obligatorio.</li>
+ *     <li>{@code telefono}: Número de teléfono del estudiante. Opcional.</li>
+ *     <li>{@code cicloFormativo}: Ciclo formativo en el que está matriculado. Opcional.</li>
+ *     <li>{@code curso}: Curso académico del estudiante. Opcional.</li>
+ *     <li>{@code fechaAlta}: Fecha de alta del estudiante en el sistema. Opcional.</li>
+ * </ul>
+ *
+ * @author
+ * @since 1.0
+ */
 @Builder
 @Data
 @AllArgsConstructor
 @NoArgsConstructor
 public class CrearEstudianteRequest {
-    @NotBlank(message = "EL NOMBRE NO TIENE QUE ESTAR VACIO")
+    @NotBlank(message = "El nombre es obligatorio")
     private String nombre;
-    @NotBlank(message = "EL APELLIDO NO TIENE QUE ESTAR VACIO")
+
+    @NotBlank(message = "El apellido es obligatorio")
     private String apellido;
-    @NotBlank(message = "EL DNI NO TIENE QUE ESTAR VACIO")
+
+    @NotBlank(message = "El DNI es obligatorio")
     private String dni;
-    @NotBlank(message = "EL CORREO NO TIENE QUE ESTAR VACIO")
-    @Email(message = "Tiene que ser un email")
+
+    @NotBlank(message = "El correo electrónico es obligatorio")
+    @Email(message = "Debe tener un formato de correo electrónico válido")
     private String email;
     private String telefono;
     private String cicloFormativo;

@@ -13,7 +13,17 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
-
+/**
+ * Servicio para la autenticación y registro de usuarios.
+ *
+ * <p>Gestiona el inicio de sesión validando credenciales y el registro
+ * creando nuevos usuarios en el sistema, devolviendo en ambos casos un token JWT.</p>
+ *
+ * @see JwtService
+ * @see UsuarioRepository
+ * @author
+ * @since 1.0
+ */
 @Service
 @RequiredArgsConstructor
 public class AuthService {
@@ -21,7 +31,13 @@ public class AuthService {
     private final UserDetailsService userDetailsService;
     private final JwtService jwtService;
     private final PasswordEncoder passwordEncoder;
-
+    /**
+     * Autentica un usuario verificando sus credenciales y genera un token JWT.
+     *
+     * @param loginRequest DTO con el nombre de usuario y la contraseña.
+     * @return {@link AuthResponse} con el token JWT generado.
+     * @throws BadCredentialsException si la contraseña proporcionada es incorrecta.
+     */
     public AuthResponse login(LoginRequest loginRequest) {
         Usuario user= (Usuario) userDetailsService.loadUserByUsername(loginRequest.getUsuario());
         if(!passwordEncoder.matches(loginRequest.getPassword(), user.getPassword())) {
@@ -29,6 +45,12 @@ public class AuthService {
         }
         return AuthResponse.builder().token(jwtService.generateToken(user)).build();
     }
+    /**
+     * Registra un nuevo usuario en el sistema y genera un token JWT.
+     *
+     * @param request DTO con los datos del nuevo usuario a registrar.
+     * @return {@link AuthResponse} con el token JWT generado.
+     */
     public AuthResponse register(RegisterRequest request) {
         Usuario user=Usuario.builder()
                 .email(request.getEmail())

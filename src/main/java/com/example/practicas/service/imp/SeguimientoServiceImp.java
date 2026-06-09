@@ -13,6 +13,16 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
+/**
+ * Implementación del servicio para la gestión de seguimientos de prácticas.
+ *
+ * <p>Gestiona la creación y consulta de registros de seguimiento asociados
+ * a un convenio, incluyendo horas realizadas y observaciones.</p>
+ *
+ * @see SeguimientoService
+ * @author
+ * @since 1.0
+ */
 @Service
 @RequiredArgsConstructor
 public class SeguimientoServiceImp implements SeguimientoService {
@@ -20,11 +30,23 @@ public class SeguimientoServiceImp implements SeguimientoService {
     private final SeguimientoMapper seguimientoMapper;
     private final ConvenioRepository convenioRepository;
 
+    /**
+     * Obtiene todos los seguimientos registrados en el sistema.
+     *
+     * @return Lista de {@link SeguimientoResponse} con todos los seguimientos.
+     */
     @Override
     public List<SeguimientoResponse> listarSeguimientos() {
         return seguimientoRepository.findAll().stream().map(seguimientoMapper::toResponse).toList();
     }
 
+    /**
+     * Crea un nuevo registro de seguimiento asociado a un convenio existente.
+     *
+     * @param seguimiento DTO con los datos del seguimiento a crear.
+     * @return {@link SeguimientoResponse} con los datos del seguimiento creado.
+     * @throws ResourceNotFoundException si no existe un convenio con el ID proporcionado.
+     */
     @Override
     public SeguimientoResponse crearSeguimiento(CrearSeguimientoRequest seguimiento) {
         Seguimiento seguimientoEntity= Seguimiento.builder()

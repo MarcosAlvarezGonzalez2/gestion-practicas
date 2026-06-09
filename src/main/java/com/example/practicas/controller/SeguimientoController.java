@@ -12,12 +12,34 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
+/**
+ * Controlador REST para la gestión de seguimientos.
+ *
+ * <p>Expone endpoints de respuesta HTTP para listar y crear seguimientos.</p>
+ *
+ * <p>Endpoints disponibles:</p>
+ * <ul>
+ *     <li>{@code GET /api/seguimientos}: Devuelve una lista con todos los seguimientos.</li>
+ *     <li>{@code POST /api/seguimientos}: Crea un seguimiento con los parámetros indicados.</li>
+ * </ul>
+ *
+ * <p>Delega la lógica de negocio en {@link SeguimientoService}.</p>
+ *
+ * @see SeguimientoService
+ * @author
+ * @since 1.0
+ */
 
 @RestController
 @RequestMapping("/api/seguimientos")
 @RequiredArgsConstructor
 public class SeguimientoController {
     private final SeguimientoService seguimientoService;
+    /**
+     * Lista todos los seguimientos registrados.
+     *
+     * @return {@link ResponseEntity} con la lista de {@link SeguimientoResponse} y HTTP 200.
+     */
     @GetMapping
     @Operation(summary = "Listar seguimiento")
     @ApiResponse(responseCode = "200",description = "Listado creado correcctamente")
@@ -26,6 +48,12 @@ public class SeguimientoController {
         List<SeguimientoResponse>seguimientos=seguimientoService.listarSeguimientos();
         return ResponseEntity.ok(seguimientos);
     }
+    /**
+     * Crea un nuevo seguimiento con los datos proporcionados.
+     *
+     * @param crearSeguimientoRequest cuerpo de la petición con los datos del seguimiento.
+     * @return {@link ResponseEntity} con el {@link SeguimientoResponse} creado y HTTP 201.
+     */
     @Operation(summary = "Crear seguimiento")
     @ApiResponse(responseCode = "201",description = "Seguimiento creado correctamente")
     @ApiResponse(responseCode = "400",description = "Datos incorrectos")
